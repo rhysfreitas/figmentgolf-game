@@ -1,0 +1,1 @@
+function r(o){let t=[];const e=()=>{t.forEach(clearTimeout);const i=()=>{(scrollX||scrollY)&&scrollTo(0,0),o()};i(),t=[60,250,700,1300].map(n=>setTimeout(i,n))};addEventListener("resize",e),addEventListener("orientationchange",e),window.visualViewport&&visualViewport.addEventListener("resize",e)}export{r as onFit};

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="src/gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101c22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Figment Golf">
+<title>Practice Ground · Figment Golf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&family=Cormorant+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles/menu.css">
+<style>.cams{margin-top:18px;font-size:13px}.cams a{color:var(--bone)}</style>
+</head>
+<body>
+<main>
+<header><h1>Practice Ground</h1><a class="back glass" href="./">‹ Menu</a></header>
+<p class="lede">A floodlit practice campus in the dusk afterglow. Each mode has its own station.</p>
+<div class="grid">
+<a class="tile glass" href="range.html?mode=range">
+<span class="thumb" style="background-image:url(assets/thumb-practice.jpg)" role="img" aria-label="A golf bag beside a hitting mat at dusk, facing a floodlit range with a big screen and a city skyline"></span>
+<span class="body"><h2>Range</h2><p>Hit freely from the main tee line. Tracers, numbers, dispersion and gapping.</p><span class="meta">Practice</span></span>
+</a>
+<a class="tile glass" href="range.html?mode=coach">
+<span class="thumb" style="background-image:url(assets/thumb-lab.jpg)" role="img" aria-label="Inside a stone and glass swing studio with a ring of cameras, screens and a pressure mat, open to the range"></span>
+<span class="body"><h2>Coaching</h2><p>The Swing Lab. Let the coach watch your swing, or learn a skill: shape it, compress your irons and more.</p><span class="meta">Swing Lab</span></span>
+</a>
+<a class="tile glass" href="putting.html">
+<span class="thumb" style="background-image:url(assets/thumb-putting.jpg)" role="img" aria-label="A floodlit putting green on a raised deck with a paved walkway round it, woods and a bluff behind at dusk"></span>
+<span class="body"><h2>Putting</h2><p>The drills green: a green on actuators that reshapes itself. Free putting, a pace ladder, make circle and lag putting, with the slope grid.</p><span class="meta">Drills green</span></span>
+</a>
+<a class="tile glass" href="putting-course.html">
+<span class="thumb" style="background-image:url(assets/thumb-putting-course.jpg)" role="img" aria-label="An 18-hole putting course of humps and hollows at dusk, with the city across the valley"></span>
+<span class="body"><h2>Putting course</h2><p>Eighteen holes over Peaks and Troughs: humps, hollows, a crescent ridge and a punchbowl. The full 18, a quick nine or long putts, against par.</p><span class="meta">Par 36 · blockout</span></span>
+</a>
+<a class="tile glass" href="short-game.html">
+<span class="thumb" style="background-image:url(assets/thumb-short.jpg)" role="img" aria-label="A floodlit green on a turntable with three bunkers at dusk, woods and the city behind"></span>
+<span class="body"><h2>Short game</h2><p>Chips and pitches onto a green on a turntable that turns and reshapes for a new look. Six spots from the apron to 100 yd, free practice or a landing spot.</p><span class="meta">Turntable · blockout</span></span>
+</a>
+</div>
+<p class="lede cams">Cameras for putting and swing replay are being tested: <a href="cam-check.html">Camera check</a> pairs a phone as a camera and measures what it delivers.</p>
+</main>
+<script type="module">import{menuBackground as r}from"./src/menu-bg.js";r("practice");</script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

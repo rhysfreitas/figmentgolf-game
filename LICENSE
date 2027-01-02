@@ -1,0 +1,11 @@
+Figment Golf (VibeGolf)
+Copyright (c) 2026 Rhys Freitas. All rights reserved.
+
+No permission is given to copy, modify, publish, distribute, sell or make
+derivative works from this code, its designs, artwork or documents without
+written permission from the copyright holder.
+
+Third-party parts keep their own licenses and are not covered by this notice.
+They include the libraries in vendor/, the models, textures and pictures
+credited in credits.html and the CREDITS files under assets/, and the R10
+protocol work based on 10over by Eric Thill (MIT or Apache-2.0).

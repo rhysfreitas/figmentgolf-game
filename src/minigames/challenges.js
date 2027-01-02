@@ -1,0 +1,1 @@
+function r(t,h,o=Math.random){const e=t.filter(n=>!n.only||h.every(i=>n.only.includes(i))),l=[];for(;l.length<3&&e.length;)l.push(e.splice(Math.floor(o()*e.length),1)[0]);return l}export{r as pickChallenges};

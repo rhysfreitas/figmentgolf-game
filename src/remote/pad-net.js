@@ -1,0 +1,1 @@
+import{createRealtime as r}from"../online/realtime.js";import{SUPABASE as e}from"../telemetry/supabase.js";let t=null;const m=()=>t||(t=r({url:e.url,key:e.key,token:async()=>e.key}));export{m as padRealtime};

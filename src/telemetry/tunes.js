@@ -1,0 +1,1 @@
+const l={aerie:3,hollowmere:3,glacier:2,emberfell:3,lostvalley:3,halcyon:3,buriedkingdom:3,reach:2,cloudfold:2,moonfall:2,colossus:2,emeraldbay:1,canyon:2,karst:2,fallenking:2,sunken:2},o=e=>l[e]||1;export{l as COURSE_TUNES,o as courseTune};

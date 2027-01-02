@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="src/gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Figment Golf">
+<title>Practice Ground · Figment Golf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles/range.css">
+<link rel="stylesheet" href="styles/shared.css">
+<link rel="stylesheet" href="styles/coach.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="top">
+<div class="brand glass">
+<b>Practice Ground</b>
+<button class="lm-btn status" id="lmBtn" title="Launch monitor"><i class="dot" id="lmDot"></i><span id="lmText">R10 offline · simulated swings</span></button>
+</div>
+<div class="tools glass">
+<a class="menu-link" href="practice.html" title="Back to the Practice Ground" aria-label="Practice Ground menu"><span class="mlong">Menu</span><span class="mshort" aria-hidden="true">‹</span></a>
+<button class="tbtn" id="btnPractice" title="Range, Coaching or Short game">Practice</button>
+<button class="tbtn" id="btnAdjust" aria-expanded="false" aria-controls="adjust" title="Tracers, conditions, exact numbers">Settings</button>
+</div>
+</div>
+<div id="hitbar"></div>
+<svg id="pics" aria-label="Shot pictures" role="img"></svg>
+<div id="clubStrip" class="glass" hidden role="group" aria-label="Choose a club"></div>
+<div id="rightDock">
+<button class="chip wide" id="btnSession" aria-expanded="false" aria-controls="session">Session <span class="count" id="shotCount">0 shots</span></button>
+</div>
+<aside class="sheet left glass" id="adjust" hidden aria-label="Settings">
+<h2>Settings <button class="x" data-close="adjust" aria-label="Close">×</button></h2>
+<div class="group">
+<button class="switch soundRow" id="picsDetail" aria-pressed="false"><span>Detailed shot pictures</span><i class="tog" aria-hidden="true"></i></button>
+<p class="note">Adds the club from above (path, face, start), attack, smash, spin axis, landing angle and this club's last shots.</p>
+</div>
+<div class="group" id="exactGroup">
+<span class="lbl">Exact numbers</span>
+<p class="note">Move a slider and simulated shots use these exact numbers (Ideal as set, Hit with natural misses) until you pick a club in the shot tool or reset. Your R10 shots ignore them.</p>
+<div class="row"><label for="sSpeed">Ball speed</label><output id="oSpeed"></output><input type="range" id="sSpeed" min="50" max="190" step="0.5"></div>
+<div class="row"><label for="sVla">Launch angle</label><output id="oVla"></output><input type="range" id="sVla" min="2" max="40" step="0.1"></div>
+<div class="row"><label for="sHla">Launch direction</label><output id="oHla"></output><input type="range" id="sHla" min="-10" max="10" step="0.1"></div>
+<div class="row"><label for="sSpin">Total spin</label><output id="oSpin"></output><input type="range" id="sSpin" min="1200" max="12000" step="10"></div>
+<div class="row"><label for="sAxis">Spin axis</label><output id="oAxis"></output><input type="range" id="sAxis" min="-30" max="30" step="0.5"></div>
+<button class="ghost" id="btnReset">Reset to club averages</button>
+</div>
+<div class="group">
+<span class="lbl">Tracer</span>
+<div class="swatches" id="tracerSw"></div>
+<div class="row"><label for="sKeep">Tracers on screen</label>
+<select id="sKeep"><option value="1">Last shot</option><option value="5">Last 5</option><option value="10">Last 10</option><option value="25">Last 25</option><option value="100">Whole session</option></select></div>
+<button class="ghost" id="btnClear">Clear tracers</button>
+</div>
+<div class="group">
+<button class="switch soundRow" id="sound" aria-pressed="true"><span>Sound</span><i class="tog" aria-hidden="true"></i></button>
+</div>
+<div class="group">
+<span class="lbl">Conditions</span>
+<div class="row"><label for="sTemp">Temperature</label><output id="oTemp"></output><input type="range" id="sTemp" min="35" max="110" step="1"></div>
+<div class="row"><label for="sAlt">Altitude</label><output id="oAlt"></output><input type="range" id="sAlt" min="0" max="8000" step="10"></div>
+<p class="note" id="oRho"></p>
+</div>
+<div class="group">
+<span class="lbl">Flight model trim</span>
+<div class="row"><label for="sLift">Lift</label><output id="oLift"></output><input type="range" id="sLift" min="0.8" max="1.2" step="0.01"></div>
+<div class="row"><label for="sDrag">Drag</label><output id="oDrag"></output><input type="range" id="sDrag" min="0.8" max="1.2" step="0.01"></div>
+<p class="note">Fit to TrackMan tour averages within about 4%. Nudge these until a shot you know matches your R10 carry.</p>
+</div>
+</aside>
+<aside class="sheet right glass" id="session" hidden aria-label="Session">
+<h2>Session <button class="x" data-close="session" aria-label="Close">×</button></h2>
+<div class="sessionBody">
+<canvas id="disp" width="600" height="630" aria-label="Dispersion, top-down"></canvas>
+<div class="sessionSide">
+<div class="group">
+<span class="lbl">Gapping</span>
+<div id="gapping"></div>
+</div>
+<div class="group">
+<span class="lbl">Shots</span>
+<div class="shots" id="shotList"></div>
+</div>
+<button class="ghost" id="btnClear2">Clear tracers</button>
+</div>
+</div>
+</aside>
+<aside class="sheet center glass" id="detail" hidden aria-label="Shot detail">
+<h2><span id="dTitle">Shot detail</span>
+<span class="dNav"><button class="navb" id="dPrev" aria-label="Previous shot">‹</button><button class="navb" id="dNext" aria-label="Next shot">›</button><button class="x" data-close="detail" aria-label="Close">×</button></span></h2>
+<div id="detailBody"></div>
+</aside>
+<div id="practice" hidden>
+<div class="pr-box">
+<h2>Practice Ground</h2>
+<div class="pr-sum glass" id="prSum" hidden></div>
+<div class="pr-cards">
+<button class="pr-card glass" data-mode="range" aria-pressed="false">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 29c6-2 10-8 13-15s7-10 11-11" fill="none" stroke="#f5c542" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="3.5" r="2.5" fill="#fff"/></svg>
+<b>Range</b><span>Hit freely. Tracers, numbers and your gapping, nothing else.</span></button>
+<button class="pr-card glass" data-mode="coach" aria-pressed="false">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="7" r="4" fill="#6ee38a"/><path d="M17 11v11M17 22l-5 9M17 22l5 9M10 16l7-3 7 3" fill="none" stroke="#6ee38a" stroke-width="2.2" stroke-linecap="round"/></svg>
+<b>Coaching</b><span>The coach reads your shots, shows the fault on a 3D golfer, and tracks the fix.</span></button>
+<a class="pr-card glass" href="short-game.html">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="22" rx="13" ry="6" fill="none" stroke="#a3b59c" stroke-width="2"/><path d="M20 22V7l7 2.5-7 2.5" fill="none" stroke="#f2c81e" stroke-width="2" stroke-linejoin="round"/></svg>
+<b>Short game</b><span>Chips and pitches onto the turntable green: it turns and reshapes for a new look.</span></a>
+<a class="pr-card glass" href="my-game.html">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 28V18M12 28V13M18 28V9M24 28V6" fill="none" stroke="#f5c542" stroke-width="3" stroke-linecap="round"/></svg>
+<b>My game</b><span>Your bag, practice and course tendencies, from your real shots.</span></a>
+</div>
+</div>
+</div>
+<div id="rotate" class="glass" hidden>
+<b>Turn your phone sideways</b>
+<span>Figment Golf is laid out for landscape, like a launch monitor setup.</span>
+<button class="ghost" id="rotateOk">Continue anyway</button>
+</div>
+<div class="tag" id="tagLand" hidden></div>
+<div class="tag" id="tagRest" hidden></div>
+<div class="tag tag-apex" id="tagApex" hidden></div>
+<div id="toast" class="glass"></div>
+<script src="vendor/three-r147/three.min.js"></script>
+<script src="vendor/three-r147/Sky.js"></script>
+<script src="vendor/three-r147/lines/LineSegmentsGeometry.js"></script>
+<script src="vendor/three-r147/lines/LineGeometry.js"></script>
+<script src="vendor/three-r147/lines/LineMaterial.js"></script>
+<script src="vendor/three-r147/lines/LineSegments2.js"></script>
+<script src="vendor/three-r147/lines/Line2.js"></script>
+<script type="module" src="src/range/main.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

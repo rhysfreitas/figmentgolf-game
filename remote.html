@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0c">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zombies remote">
+<title>Remote · Figment Golf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700;800&family=Creepster&display=swap">
+<link rel="stylesheet" href="styles/zombies-pad.css">
+<link rel="stylesheet" href="styles/remote.css">
+</head>
+<body>
+<header class="rm-top"><b id="rmWhat">Golf Zombies</b><span id="rmState" role="status">Connecting</span></header>
+<div id="rmPad"></div>
+<div id="rmBig" class="rm-big"><h1></h1><p></p><div id="rmPick" class="rm-pick" hidden></div><button hidden></button></div>
+<div id="rmFull" class="rm-full" hidden><div><b>Fill the whole screen</b><p>iPhones only hide the bars for pages on the Home Screen. In Safari tap <b>Share</b>, then <b>Add to Home Screen</b>, and open the remote from its new icon. It stays paired with your game.</p><button>OK</button></div></div>
+<div id="rmSay" class="rm-say" role="status"></div>
+<script type="module" src="src/remote/main.js"></script>
+</body>
+</html>
